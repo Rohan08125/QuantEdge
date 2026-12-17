@@ -1,0 +1,21 @@
+# Historical data register
+
+## ECB currency panel
+
+Source © European Central Bank, [euro foreign exchange reference rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html), [archive](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip), [copyright and reproduction terms](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html). Retrieved 17 December 2026. ECB information is reproduced with attribution. The rates have been **modified** by filtering dates and calculating INR cross rates. Portfolio calculations and commentary are QuantEdge's own. No endorsement is implied.
+
+The original rolling archive SHA-256 was AF8620E55B6D0D820D1085427367A362E09E8C07BF3AE2FDE44F9D3E0E878F86. A later download will change this hash. The frozen transformed CSV, not a future download, defines the published run. Download the ZIP to ecb.zip and run `python prepare_fx.py` only to refresh. Save a separate copy first if comparing revisions.
+
+The complete calendar years 2016–2025 supply 2,560 distinct publication dates from 4 January 2016 through 31 December 2025. No absent values were found in INR, JPY, GBP, CHF or USD on those rows. Maximum spacing was five calendar days. We did not reconstruct missing publication dates, insert weekends, forward fill or remove extremes. ECB dates differ from Indian exchange sessions. The cross-rate panel is rounded to ten decimals. On the first date 72.617 INR per EUR divided by 1.0898 USD per EUR gives about 66.6333 INR per USD.
+
+EUR, JPY, GBP and CHF measure rupee value per foreign currency unit. USD serves as an independent single-currency comparison for an INR investor. All share the same INR component and are exposed to common shocks. The USD reference is a comparator, not a risk-matched passive portfolio. These are spot changes without foreign interest, funding, forwards, custody, spread variation or taxes. Corporate actions do not apply. Reference rates are indicative, not executable fills. The historical study tests concentration, covariance and benchmark sensitivity. It does not measure Indian domestic asset-class performance.
+
+## Domestic extension with authorized data
+
+[AMFI NAV history](https://www.amfiindia.com/net-asset-value/nav-history) is a possible starting point for private study. [AMFI terms](https://www.amfiindia.com/terms-of-use) limit permitted uses. No AMFI data is redistributed here. Obtain a provider export covering the intended use, including separate permission for publication where required. No domestic source with confirmed rights for the full comparative panel was supplied.
+
+1. Specify one currency (INR), one close convention and a date range before computing outcomes. Prefer daily total-return levels for a large-cap index, bank sector index, INR gold exposure and broad Indian government bond index. Reserve a broader Indian equity total-return index as Market. Document that equity-only market risk differs from the mixed allocation. Avoid duplicate benchmark and asset series.
+2. Alternatively use matched growth-plan NAVs with fixed scheme identifiers. Record fees embedded in NAVs, payout reinvestment and mergers. Use adjusted ETF series or reconstruct with edge/data.py total_return_index when split and dividend histories are known. Do not apply dividends twice or treat a yield as a bond price.
+3. Create private/india.csv in UTF-8 with the exact header `Date,Large,Bank,Gold,Debt,Market`. Use YYYY-MM-DD and positive numeric levels without currency signs, digit separators or percent signs. Sort dates, inspect holidays against each provider calendar, align to common available closes and record every exclusion. No forward fill in this experiment. Supply at least 758 price rows, preferably a decade.
+4. Save private/source.md alongside it with vendor URL, retrieval date, license, instrument identifiers, adjustment and tax convention, frequency, time zone, exclusions, survivorship decisions, source hashes and revisions. Keep this directory local.
+5. Run `python compare.py private`. Inspect private/results/metrics.csv, states.csv, daily.csv and ledger.csv. Use the same CSV in the dashboard with Market selected. Never combine these results with the ECB or synthetic runs.

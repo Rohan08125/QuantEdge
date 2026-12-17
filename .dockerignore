@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!edge/
+!tests/
+!.streamlit/
+.streamlit/secrets.toml
+!*.py
+!synthetic.csv

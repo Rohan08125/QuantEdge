@@ -1,0 +1,11 @@
+name: Research checks
+on: [push, pull_request]
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker build -t quantedge .
+      - run: docker run --network none --rm quantedge python -m pytest -q
+      - run: docker run --network none --rm quantedge python report.py
